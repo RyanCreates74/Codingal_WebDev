@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: #1e293b;
+        }
+
+        .calculator-card {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header {
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .shape-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        @media (max-width: 440px) {
+            .shape-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .shape-btn {
+            border: none;
+            border-radius: 14px;
+            padding: 12px 8px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.85;
+            transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .shape-btn:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .shape-btn.active {
+            opacity: 1;
+            transform: scale(1.04);
+            box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #1e293b;
+        }
+
+        .btn-rectangle {
+            background: #3b82f6;
+        }
+
+        .btn-circle {
+            background: #ec4899;
+        }
+
+        .btn-triangle {
+            background: #10b981;
+        }
+
+        .btn-square {
+            background: #f59e0b;
+        }
+
+        .btn-parallelogram {
+            background: #8b5cf6;
+        }
+
+        .btn-ellipse {
+            background: #06b6d4;
+        }
+
+        .input-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .shape-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #334155;
+        }
+
+        .formula-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .inputs-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .dimension-input {
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e293b;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dimension-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .unit-select {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .calc-btn {
+            flex: 1;
+            background: #4f46e5;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        .calc-btn:hover {
+            background: #4338ca;
+        }
+
+        .calc-btn:active {
+            transform: scale(0.98);
+        }
+
+        .clear-btn {
+            background: #e2e8f0;
+            color: #475569;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 18px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .clear-btn:hover {
+            background: #cbd5e1;
+        }
+
+        .result-card {
+            border-radius: 18px;
+            padding: 20px 22px;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease;
+        }
+
+        .card-rectangle {
+            background: linear-gradient(135deg, #3b82f6, #4f46e5);
+        }
+
+        .card-circle {
+            background: linear-gradient(135deg, #ec4899, #e11d48);
+        }
+
+        .card-triangle {
+            background: linear-gradient(135deg, #10b981, #0d9488);
+        }
+
+        .card-square {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+        }
+
+        .card-parallelogram {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+
+        .card-ellipse {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            opacity: 0.9;
+        }
+
+        .result-output {
+            font-size: 1.85rem;
+            font-weight: 800;
+        }
+
+        .result-unit {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-left: 4px;
+            opacity: 0.95;
+        }
+    </style>
+
+</head>
+<body>
+    
+    <main class="calculator-card">
+        <header class="header">
+            <h1>Area Calculator</h1>
+            <p>Pick a shape and enter dimensions</p>
+        </header>
+
+        <div id="shapeGrid" class="shape-grid"></div>
+
+        <section class="input-panel">
+            <div class="panel-header">
+                <span id="shapeTitle" class="shape-title">Rectangle</span>
+                <span id="formulaText" class="formula-badge">Area = Length × Width</span>
+            </div>
+            <div id="inputFields" class="inputs-row"></div>
+        </section>
+
+        <div class="controls-row">
+            <select id="unitSelector" class="unit-select" aria-label="Unit">
+                <option value="cm²">cm²</option>
+                <option value="m²">m²</option>
+                <option value="in²">in²</option>
+                <option value="ft²">ft²</option>
+            </select>
+            <button id="calculateBtn" class="calc-btn">Calculate Area</button>
+            <button id="clearBtn" class="clear-btn">Clear</button>
+        </div>
+
+        <div id="resultBox" class="result-card card-rectangle">
+            <span class="result-label">Total Area</span>
+            <div>
+                <span id="resultValue" class="result-output">0.00</span>
+                <span id="resultUnit" class="result-unit">cm²</span>
+            </div>
+        </div>  
+    </main>
+
+    <script>
+        const shapes = {
+            rectangle: {
+                name: "Rectangle",
+                formula: "Area = Length × Width",
+                inputs: ["Length", "Width"],
+                btnClass: "btn-rectangle",
+                cardClass: "card-rectangle",
+                calc: v => v[0] * v[1]
+            },
+            circle: {
+                name: "Circle",
+                formula: "Area = π × Radius²",
+                inputs: ["Radius"],
+                btnClass: "btn-circle",
+                cardClass: "card-circle",
+                calc: v => Math.PI * v[0] ** 2
+            },
+            triangle: {
+                name: "Triangle",
+                formula: "Area = ½ × Base × Height",
+                inputs: ["Base", "Height"],
+                btnClass: "btn-triangle",
+                cardClass: "card-triangle",
+                calc: v => 0.5 * v[0] * v[1]
+            },
+            square: {
+                name: "Square",
+                formula: "Area = Side²",
+                inputs: ["Side"],
+                btnClass: "btn-square",
+                cardClass: "card-square",
+                calc: v => v[0] ** 2
+            },
+            parallelogram: {
+                name: "Parallelogram",
+                formula: "Area = Base × Height",
+                inputs: ["Base", "Height"],
+                btnClass: "btn-parallelogram",
+                cardClass: "card-parallelogram",
+                calc: v => v[0] * v[1]
+            },
+            ellipse: {
+                name: "Ellipse",
+                formula: "Area = π × Major (a) × Minor (b)",
+                inputs: ["Major Axis (a)", "Minor Axis (b)"],
+                btnClass: "btn-ellipse",
+                cardClass: "card-ellipse",
+                calc: v => Math.PI * v[0] * v[1]
+            },
+        };
+
+        let activeShape = "rectangle";
+        const shapeGrid = document.getElementById("shapeGrid");
+        const shapeTitle = document.getElementById("shapeTitle");
+        const formulaText = document.getElementById("formulaText");
+        const inputFields= document.getElementById("shapeGrid");
+        const unitSelector = document.getElementById("unitSelector");
+        const resultBox = document.getElementById("resultBox");
+        const resultValue = document.getElementById("resultValue");
+        const resultUnit = document.getElementById("resultUnit");
+
+        function renderButtons() {
+            shapeGrid.innerHTML = Object.keys(shapes).map(key => {
+                const shape = shapes[key];
+                const activeClass = key === activeShape ? "active" : "";
+                return `<button type="button" onclick="selectShape('${key}')" class="shape-btn ${shape.btnClass} ${activeClass}">${shape.name}</button>`;
+            }).join("");
+        }
+
+        function selectShape(key) {
+            activeShape = key;
+            const shape = shapes[key];
+            renderButtons();
+            shapeTitle.textContent = shape.name;
+            formulaText.textContent = shape.formula;
+            resultBox.className = `result-card ${shape.cardClass}`;
+            inputFields.innerHTML = shape.inputs.map((label, index) => `
+                <input type="number" id="input-${index}" class="dimension-input" placeholder="${label}" min="0" step="any" oninput="calculateArea()">
+            `).join("");
+            resultValue.textContent = "0.00";
+        }
+
+        function calculateArea() {
+            const shape = shape(activeShape);
+            const values = shape.inputs.map((_, index) => {
+                const input = document.getElementById(`input-${index}`);
+                return parseFloat(input.value);
+            });
+
+            if (values.some(value => isNaN(value) || value < 0)) {
+                resultValue.textContent = "0.00";
+                return;
+            }
+
+            resultValue.textContent = shape.calc(values).toFixed(2);
+        }
+
+        unitSelector.addEventListener("change", () => {
+            resultUnit.textContent = unitSelector.value;
+        });
+
+        document.getElementById("calculateBtn").addEventListener("click", calculateArea);
+
+        document.getElementById("clearBtn").addEventListener("click", () => {
+            document.querySelectorAll(".dimension-input").forEach(input => {
+                input.value = "";
+            });
+            resultValue.textContent = "0,00";
+        });
+
+        selectShape("rectangle");
+    </script>
+</body>
+</html>
