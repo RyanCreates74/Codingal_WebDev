@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -286,8 +287,9 @@
     </style>
 
 </head>
+
 <body>
-    
+
     <main class="calculator-card">
         <header class="header">
             <h1>Area Calculator</h1>
@@ -321,7 +323,7 @@
                 <span id="resultValue" class="result-output">0.00</span>
                 <span id="resultUnit" class="result-unit">cm²</span>
             </div>
-        </div>  
+        </div>
     </main>
 
     <script>
@@ -380,7 +382,7 @@
         const shapeGrid = document.getElementById("shapeGrid");
         const shapeTitle = document.getElementById("shapeTitle");
         const formulaText = document.getElementById("formulaText");
-        const inputFields= document.getElementById("shapeGrid");
+        const inputFields = document.getElementById("inputFields");
         const unitSelector = document.getElementById("unitSelector");
         const resultBox = document.getElementById("resultBox");
         const resultValue = document.getElementById("resultValue");
@@ -408,7 +410,7 @@
         }
 
         function calculateArea() {
-            const shape = shape(activeShape);
+            const shape = shapes[activeShape];
             const values = shape.inputs.map((_, index) => {
                 const input = document.getElementById(`input-${index}`);
                 return parseFloat(input.value);
@@ -438,4 +440,5 @@
         selectShape("rectangle");
     </script>
 </body>
+
 </html>
