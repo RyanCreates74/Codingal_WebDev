@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Grade Calculator</title>
+    <link rel="stylesheet" href="exam_grade_calculator.css">
+</head>
+<body>
+    <main class="card">
+        <div class="title">
+            <h1>Exam Grade Calculator</h1>
+            <p>Select an exam on top, enter your score and weightage, then check results below.</p>
+        </div>
+
+        <section class="input-section">
+            <div class="form-grid">
+                <label>
+                    Exam name
+                    <select id="examNameSelect">
+                        <option value="" data-weight="">-- Select exam ---</option>
+                        <option value="Quiz 1" data-weight="10">Quiz 1 (10%)</option>
+                        <option value="Quiz 2" data-weight="10">Quiz 2 (10%)</option>
+                        <option value="Unit Test" data-weight="20">Unit Test (20%)</option>
+                        <option value="Midterm Exam" data-weight="30">Midterm Exam (30%)</option>
+                        <option value="Lab / Practical" data-weight="15">Lab / Practical (15%)</option>
+                        <option value="Assignment" data-weight="15">Assignment (15%)</option>
+                    </select>
+                </label>
+                <label>
+                    Score (%)
+                    <input id="examScore" type="number" min="0" max="100" step="0.1" placeholder="0 - 100">
+                </label>
+            </div>
+            <div class="actions">
+                <button id="addBtn" class="btn-primary" type="button">Add &amp; Calculate</button>
+                <button id="clearBtn" class="btn-secondary" type="button">Clear All</button>
+            </div>
+
+            <div id="errorBox" class="error-text"></div>
+        </section>
+
+        <sectin class="ouput-section">
+            <div class="output-top">
+                <div id="averageText" class="big-score">0.0%</div>
+                <div id="letterText" class="grade-pill">--</div>
+            </div>
+
+            <div class="bar-track">
+                <div id="progressFill" class="bar-fill"></div>
+            </div>
+
+            <div class="meta-row">
+                <span id="examCount">Exams: 0</span>
+                <span id="weightSum">Total Weight: 0%</span>
+            </div>
+
+            <div id="examList" class="exam-list"></div>
+        </sectin>
+
+    </main>
+    
+</body>
+</html>
+
+<script>
+    const exams = [];
+
+    function byId(id) {
+        return document.getElementById(id);
+    }
+    function getLetterGrade(score) {
+        if (score >= 90) return "A";
+        if (score >= 80) return "B";
+        if (score >= 70) return "C";
+        if (score >= 60) return "D";
+        return "F";
+    }
+
+function getBarColor(score) {
+    if (score >= 80) return "#16a34a";
+    if (score >= 70) return "#d97706";
+    return "#dc2626";
+}
+
+function calculateAndRender() {
+    const listEl = byId("examList");
+    listEl.innerHTML = "";
+
+    let weightedTotal = 0;
+    let totalWeight = 0;
+
+    exams.forEach((exam, index) => {
+        weightedTotal += exam.score * exam.weight;
+        totalWeight += exam.weight;
+
+        const row = document.createElement("div");
+        row.className = "exam-row";
+
+        const info = document.createElement("span");
+        info.textContent = `${exam.name} - ${exam.score}% (${exam.weight}% weight)`;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "remove-btn";
+        removeBtn.type = "button";
+        removeBtn.textContent = "Remove";
+        removeBtn.addEventListener("click", () =>{
+            exams.splice(index, 1);
+            calculateAndRender();
+        });
+
+        row.appendChild(info)
+        row.appendChild(removeBtn);
+        listEl.appendChild(row);
+    });
+
+    const hasExams = exams.length > 0 && totalWeight > 0;
+    const average = hasExams ? weightedTotal / totalWeight : 0;
+
+    byId("averageText").textContent = hasExams ? `${average.toFixed(1)}%` : "0.0%";
+    byId("letterText").textContent = hasExams ? `Grade ${getLetterGrade(average)}` : "--";
+    byId("examCount").textContent = `Exams: ${exams.length}`;
+    byId("weightSum").textContent = `Total Weight: ${totalWeight}%`;
+
+    const fill = byId("progressFill");
+    fill.style.width = hasExams ? `${Math.min(100, Math.max(0, average))}%` : "0%";
+    fill.style.backgroundColor = hasExams ? getBarColor(average) : "#2563eb";
+}
+
+    byId("addBtn").addEventListener("click", () => {
+
+        const selectEl = byId("examNameSelect");
+
+        const selectedOption = selectEl.selectedOptions[0];
+
+        const name = selectEl.value;
+
+        const weight = Number(selectedOption ? selectedOption.dataset.weight : 0);
+
+        const scoreRaw = byId("examScore").value.trim();
+
+        const score = Number(scoreRaw);
+
+        const errorBox = byId("errorBox");
+
+        if (!name || scoreRaw === "") {
+
+            errorBox.textContent = "Please select an exam and enter a score.";
+
+            return;
+
+        }
+
+        if (Number.isNaN(score) || score < 0 || score > 100 || weight <= 0) {
+
+            errorBox.textContent = "Score must be between 0 and 100.";
+
+            return;
+
+        }
+
+        errorBox.textContent = "";
+
+        exams.push({ name, score, weight });
+
+        selectEl.value = "";
+        byId("examScore").value = "";
+        selectEl.focus();
+        calculateAndRender();
+    });
+    byId("clearBtn").addEventListener("click", () => {
+        exams.length = 0;
+        byId("errorBox").textContent = "";
+        calculateAndRender();
+    });
+    calculateAndRender();
+
+</script>
