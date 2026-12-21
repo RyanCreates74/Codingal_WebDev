@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <header>
+            <h1>Task Flow</h1>
+            <button id="themeBtn" type="button">🌙 Dark</button>
+        </header>
+
+        <div class="progress">
+            <div id="bar"></div>
+        </div>
+
+        <form class="row" id="form">
+            <input id="input" type="text" placeholder="Add a task..." required />
+            <select id="prio" aria-label="Priority">
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+            </select>
+            <button class="add" type="submit">Add</button>
+        </form>
+
+        <div class="bar">
+            <div class="filters">
+                <button data-f="all" class="active" type="button">All</button>
+                <button data-f="active" type="button">Active</button>
+                <button data-f="done" type="button">Done</button>
+            </div>
+            <button id="clearBtn" type="button">Clear Done</button> 
+        </div>
+        <div class="list" id="list"></div>
+    </main>
+
+    <script>
+        const STORAGE_KEY = "tasks_v2"
+        const form = document.getElementById("form");
+        const input = document.getElementById("input");
+        const prio = document.getElementById("prio");
+        const list = document.getElementById("list");
+        const bar = document.getElementById("bar");
+        const clearBtn = document.getElementById("clearBtn");
+        const themeBtn = document.getElementById("themeBtn");
+
+        let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        let filter = "all";
+
+        const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+
+        function getFilteredTasks() {
+            if (filter === "done") return tasks.filter((t) => t.done);
+            if (filter === "active") return tasks.filter((t) => !t.done);
+            return tasks;
+        }
+
+        function createTaskElement(task) {
+            const card = document.createElement("div");
+            card.className = "task" + (task.done ? " done" : "");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = task.done;
+            checkbox.onchange = () => {
+                task.done = checkbox.checked;
+                save();
+                render();
+            };
+
+            const title = document.createElement("span");
+            title.className = "title";
+            title.textContent = task.text;
+
+            const tag = document.createElement("span");
+            tag.className = "tag" + task.prio;
+            tag.textContent = task.prio;
+
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.textContent = "Edit";
+            editBtn.onclick = () => {
+                const updated = prompt("Edit task:", task.text);
+                if (updated && updated.trim()) {
+                    task.text = updated.trim();
+                    save();
+                    render();
+                }  
+            };
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.textContent = "X";
+            delBtn.onclick = () => {
+                tasks = tasks.filter((item) => item.id !== task.id);
+                save();
+                render();
+            };
+
+            card.append(checkbox, title, tag, editBtn, delBtn);
+            return card;
+        }
+
+        function render() {
+            const doneCount = tasks.filter((t) => t.done).length;
+            const percent = tasks.length ? (doneCount / tasks.length) * 100 : 0;
+            bar.style.width = percent + "%";
+
+            const shown = getFilteredTasks();
+            list.innerHTML = "";
+            if (!shown.length) {
+                const empty = document.createElement("p");
+                empty.className = "empty";
+                empty.textContent = "No tasks yet.";
+                list.appendChild(empty);
+                return;
+            }
+
+            shown.forEach((task) => list.appendChild(createTaskElement(task)));
+        }
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+
+            tasks.unshift({
+                id: Date.now(),
+                text,
+                prio: prio.value,
+                done: false
+            });
+
+            input.value = "";
+            save();
+            render();
+        };
+
+        document.querySelectorAll(".filters button").forEach((btn) => {
+            btn.onclick = () => {
+                document.querySelector(".filters .active").classList.remove("active");
+                btn.classList.add("active");
+                filter = btn.dataset.f;
+                render()
+            };
+        });
+
+        clearBtn.onclick = () => {
+            tasks = tasks.filter((t) => !t.done);
+            save();
+            render();
+        };
+
+        themeBtn.onclick = () => {
+            const isDark = document.body.classList.toggle("dark");
+            themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+        };
+
+        render();
+
+    </script>  
+</body>
+</html>
