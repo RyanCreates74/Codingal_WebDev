@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Digital Clock</title>
+    |<style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #bae6fd;
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+        }
+
+        .clock {
+            background: white;
+            border: 8px solid #facc15;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        #greeting {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7e22ce;
+            margin-bottom: 20px;
+        }
+
+        .time-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            width: 85px;
+        }
+
+        .hours-box {
+            background-color: #fb7185;
+        }
+
+        .minutes-box {
+            background-color: #34d399;
+        }
+
+        .seconds-box {
+            background-color: #38bdf8;
+        }
+
+        .number {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .label {
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .colon {
+            font-size: 40px;
+            font-weight: bold;
+            color: #eab308;
+        }
+
+        #ampm {
+            display: inline-block;
+            background-color: #fbbf24;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 6px 20px;
+            border-radius: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <div id="greeting">Good Morning!</div>
+
+        <div class="time-row">
+
+            <div class="box hours-box">
+                <div id="hours" class="number">12</div>
+                <div class="label">Hours</div>
+            </div>
+
+            <div class="colon">:</div>
+
+            <div class="box minutes-box">
+                <div id="minutes" class="number">00</div>
+                <div class="label">Minutes</div>
+            </div>
+            
+            <div class="colon">:</div>
+
+            <div class="box seconds-box">
+                <div id="seconds" class="number">00</div>
+                <div class="label">Seconds</div>
+            </div>
+        
+        </div>
+
+        <div id="ampm">AM</div>
+
+
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            let h = now.getHours();
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+
+            document.getElementById('minutes').textContent = m;
+            document.getElementById('seconds').textContent = s;
+
+            let greeting = 'Good Night!';
+            if (h >= 5 && h < 12) greeting = 'Good Morning!';
+            else if (h >= 12 && h < 17) greeting = 'Good Afternoon!';
+            else if (h >= 17 && h < 21) greeting = 'Good Evening!';
+
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            h = String(h % 12 || 12).padStart(2, '0');
+
+            document.getElementById('greeting').textContent = greeting;
+            document.getElementById('hours').textContent = h;
+            document.getElementById('ampm').textContent = ampm;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>
