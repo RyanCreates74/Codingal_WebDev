@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #bae6fd;
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+        }
+
+        .stopwatch {
+            background: white;
+            border: 8px solid #facc15;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        #greeting {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7e22ce;
+            margin-bottom: 20px;
+        }
+
+        .time-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            width: 85px;
+        }
+
+        .hours-box {
+            background-color: #fb7185;
+        }
+
+        .minutes-box {
+            background-color: #34d399;
+        }
+
+        .seconds-box {
+            background-color: #38bdf8;
+        }
+
+        .number {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .label {
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .colon {
+            font-size: 40px;
+            font-weight: bold;
+            color: #eab308;
+        }
+
+        #start {
+            background-color: #fbbf24;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 6px 20px;
+            border-radius: 20px;
+        }
+
+        #pause {
+            background-color: #244ffb;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 6px 20px;
+            border-radius: 20px;
+        }
+
+        #reset {
+            background-color: #fb6424;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 6px 20px;
+            border-radius: 20px;
+        }
+
+        #controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #start, #pause, #reset {
+            font-size: 23px; 
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="stopwatch">
+        <div id="greeting">Stopwatch</div>
+    
+        <div class="time-row">
+    
+            <div class="box hours-box">
+                <div id="hours" class="number">00</div>
+                <div class="label">Hours</div>
+            </div>
+    
+            <div class="colon">:</div>
+    
+            <div class="box minutes-box">
+                <div id="minutes" class="number">00</div>
+                <div class="label">Minutes</div>
+            </div>
+    
+            <div class="colon">:</div>
+    
+            <div class="box seconds-box">
+                <div id="seconds" class="number">00</div>
+                <div class="label">Seconds</div>
+            </div>
+    
+        </div>
+
+        <div id="controls">
+            <div id="start">Start</div>
+            <div id="pause">Pause</div>
+            <div id="reset">Reset</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const h = document.getElementById("hours")
+            const m = document.getElementById("minutes")
+            const s = document.getElementById("seconds")
+            const startBtn = document.getElementById("start")
+            const pauseBtn = document.getElementById("pause")
+            const resetBtn = document.getElementById("reset")
+
+            let hours = 0, minutes = 0, seconds = 0;
+            let timerInterval = null;
+            let isRunning = false;
+
+            function updateTime() {
+                seconds ++;
+
+                if (seconds === 60) {
+                    seconds = 0;
+                    minutes ++
+                }
+                
+                if (minutes === 60) {
+                    minutes = 0
+                    hours ++;
+                }
+                hours = String(hours).padStart(2, "0");
+                minutes = String(minutes).padStart(2, "0");
+                seconds = String(seconds).padStart(2, "0");
+
+                h.textContent = hours;
+                m.textContent = minutes;
+                s.textContent = seconds;
+                
+            }
+
+            startBtn.addEventListener("click", ()=>{
+                if(!isRunning){
+                    timerInterval = setInterval(updateTime, 1000);
+                    isRunning = true;
+                }
+            });
+
+            pauseBtn.addEventListener("click", ()=>{
+                clearInterval(timerInterval);
+                isRunning = false;
+            });
+
+            resetBtn.addEventListener("click", () => {
+                clearInterval(timerInterval);
+                isRunning = false;
+                hours = 0;
+                minutes = 0;
+                seconds = 0;
+                h.textContent = "00"
+                m.textContent = "00"
+                s.textContent = "00"
+            })
+        })
+    </script>
+    
+</body>
+</html>
