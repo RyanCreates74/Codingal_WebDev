@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar App</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            background-color: linear-gradient(135deg, #cffafe, #dbeafe);
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .94);
+            border: 6px solid #06b6d4;
+            border-radius: 28px;
+            padding: 24px;
+            width: min(92vw, 380px);
+            text-align: center;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, .12);
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            color: #0369a1;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        button {
+            border: 0;
+            background: #0284c7;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            padding: 6px 13px;
+            cursor: pointer;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;            
+        }
+
+        .dow {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .day {
+            padding: 10px 0;
+            border-radius: 12px;
+            background: #f8fafc;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .day:nth-child(7n+1) {
+            background: #f43f5e;
+            color: #fff;
+        }
+
+        .day:nth-child(7n) {
+            background: #6366f1;
+            color: #fff;
+        }
+
+        .today {
+            outline: 3px solid #f97316;
+            background: #ffedd5 !important;
+            color: #0f172a !important;
+        }
+
+        .empty {
+            background: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="top">
+            <button id="prev">&lt;</button>
+            <div id="title"></div>
+            <button id="next">&gt;</button>
+        </div>
+        <div class="grid" id="cal"></div>
+    </div>
+
+    <script>
+        const cal = document.getElementById('cal');
+        const title = document.getElementById('title');
+        const now = new Date()
+        let view  = new Date(now.getFullYear(), now.getMonth(), 1);
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+        function render() {
+            const y = view.getFullYear(), m = view.getMonth()
+            title.textContent =  view.toLocaleString('default', { month: 'long', year: 'numeric' });
+            cal.innerHTML = days.map(d => `<div class="dow">${d}</div>`).join('');
+
+            const first = new Date(y, m, 1).getDay();
+            const total = new Date(y, m + 1, 0).getDate();
+
+            for (let i = 0; i < first; i++) cal.innerHTML += '<div class="empty"></div>';
+            for (let d = 1; d <= total; d++) {
+                const isToday = d === now.getDate() && m === now.getMonth() && y === now.getFullYear();
+                cal.innerHTML += `<div class="day ${isToday ? 'today' : ''}">${d}</div>`;
+            }
+        }
+
+        prev.onclick = () => { view.setMonth(view.getMonth() - 1); render(); };
+        next.onclick = () => { view.setMonth(view.getMonth() + 1); render(); };
+        render();
+    </script>
+    
+</body>
+</html>
