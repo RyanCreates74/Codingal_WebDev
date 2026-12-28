@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice App</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #1e1e1e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            color: #ffffffc7;
+        }
+
+        .dice-container {
+            text-align: center;
+            background: #2e2b2b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        #diceImage {
+            width: 150px;
+            height: 150px;
+            transition: transform 0.2s;
+        }
+
+        #rollBtn {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #28a745;
+            color: #fff;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #rollBtn:hover {
+            background-color: #218838;
+        }
+
+        #rollBtn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes roll {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="dice-container">
+        <h1>Roll the Dice!</h1>
+        <img src="dice-1.png" id="diceImage" alt="Dice" />
+        <button id="rollBtn">Roll Dice</button>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const diceImage = document.getElementById("diceImage");
+            const rollBtn = document.getElementById("rollBtn");
+
+            const diceImages = [
+                "dice-1.png",
+                "dice-2.png",
+                "dice-3.png",
+                "dice-4.png",
+                "dice-5.png",
+                "dice-6.png"
+            ];
+
+            function rollDice() {
+                const randomIndex = Math.floor(Math.random() * diceImages.length);
+                diceImage.style.animation = "roll 1s ease-in-out";
+                setTimeout(() => {
+                    diceImage.src = diceImages[randomIndex];
+                    diceImage.style.animation = "";
+                }, 1000);
+            }
+            rollBtn.addEventListener("click", rollDice);
+        });
+
+    </script>  
+</body>
+</html>
