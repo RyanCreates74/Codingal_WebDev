@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+</head>
+<body>
+    <div class="header">
+        <h1>Your Shopping List</h1>
+    </div>
+    <div class="input">
+        <input id="input" type="text" placeholder="e.g. apples">
+        <button id="addBtn">Add</button>
+    </div>
+    <div class="list" id="list">
+        <ul>
+
+        </ul>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "shopping_list"
+        const input = document.getElementById("input")
+        const addBtn = document.getElementById("addBtn")
+        const list = document.getElementById("list")
+
+        addBtn.addEventListener("click", function () {
+            var items = `<li>${input.value}</li>`;
+            list.insertAdjacentHTML("beforeend", items);
+            input.value = "";
+        });
+
+    </script>
+</body>
+</html>
