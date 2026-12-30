@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        #count {
+            font-size: 60px;
+            margin: 20px;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="count">0</div>
+    <button onclick="update(-1)">-</button>
+    <button onclick="reset()">Reset</button>
+    <button onclick="update(1)">+</button>
+
+    <script>
+        let count = 0;
+        const display = document.getElementById('count');
+
+        function update(val) {
+            count += val;
+            display.textContent = count;
+        }
+
+        function reset() {
+            count = 0;
+            display.textContent = count;
+        }
+    </script>
+
+</body>
+
+</html>
